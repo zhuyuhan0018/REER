@@ -1,0 +1,31 @@
+input:
+  file_path: "/home/yuhan/work/REER_DeepWriter-main/wholetest/input_wrapped_fixed.json"
+output:
+  file_prefix: "/home/yuhan/work/REER_DeepWriter-main/wholetest/results/output_1"
+
+processing:
+  stop_thresh: 0.25
+  max_step: 3
+  num_rollouts: 1
+  num_expansion: 2
+
+model:
+  model_type: "vllm_server"
+  # path to local model (generator); will be overridden by --model arg when running
+  model_name: "/home/yuhan/models/qwen2-5-32b-instruct/"
+  model_args:
+    port: 0
+    max_tokens: 200
+    top_k: 40
+    top_p: 0.85
+    temperature_range: [0.8, 0.8]
+
+judge_model:
+  use: true
+  # use a separate smaller model for posterior/PPL scoring
+  model_type: "vllm_server"
+  model_name: "/home/yuhan/models/qwen3-8b-base/"
+  model_args:
+    port: 0
+    max_tokens: 128
+    temperature_range: [1.0, 1.0]
