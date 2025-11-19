@@ -1,0 +1,25 @@
+# Requirements inferred from repository imports
+# Recommended Python: 3.10 or 3.11
+# For GPU-enabled PyTorch, install the torch wheel compatible with your CUDA version
+
+torch>=2.1.0
+transformers>=4.34.0
+accelerate>=0.21.0
+vllm>=0.4.0
+datasets>=2.10.0
+pandas>=1.5.0
+numpy>=1.24.0
+tqdm>=4.65.0
+requests>=2.31.0
+pyyaml>=6.0
+ray[default]>=2.6.0
+openai>=0.27.0  # optional (used if calling OpenAI API)
+anthropic>=0.44.0  # optional (used if calling Anthropic API)
+tokenizers>=0.13.3
+huggingface-hub>=0.16.4
+
+# Notes:
+# - If you will run local vLLM servers backed by CUDA, install torch with the correct +cuXXX wheel
+#   e.g. `pip install torch --index-url https://download.pytorch.org/whl/cu118` or use your CUDA version.
+# - `vllm` can have extra system-level dependencies; follow vLLM installation docs.
+# - Pin exact versions after you validate runtime on your machine to ensure reproducibility.

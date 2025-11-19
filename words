@@ -1,0 +1,10 @@
+#网页
+https://github.com/multimodal-art-projection/REER_DeepWriter
+
+
+使用本地模型重跑，一个是/mnt/nvme/quan/LLM-Models/qwen2-5-32b-instruct/
+另一个是/mnt/nvme/quan/LLM-Models/qwen3-8b-base/
+具体细节参考git链接https://github.com/multimodal-art-projection/REER_DeepWriter
+输入为工程文件夹下的wholetest的inputdata.txt文件，是来自文中的deepwriting数据集的一条数据，
+我希望基于此数据验证和跑通该项目！
+你的输出应该保存在刚刚的wholetest中的results文件夹下，命名为output
